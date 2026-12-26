@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type MouseEvent, useState } from "react";
 import { Aos, SectionHeading } from "@/components/ui/Motion";
 import { outfit } from "@/config/font.config";
 import { services, site } from "@/content/site";
@@ -10,6 +10,39 @@ const fieldClass =
 
 type FormStatus = "idle" | "sending" | "sent" | "error";
 
+const whatsappNumber = "918940443303";
+
+type Enquiry = {
+  name: string;
+  phone: string;
+  email: string;
+  service: string;
+  message: string;
+};
+
+function readEnquiry(form: HTMLFormElement): Enquiry {
+  const data = new FormData(form);
+  return {
+    name: String(data.get("name") || "").trim(),
+    phone: String(data.get("mobile") || "").trim(),
+    email: String(data.get("email") || "").trim(),
+    service: String(data.get("service") || "").trim(),
+    message: String(data.get("message") || "").trim(),
+  };
+}
+
+function whatsappText(enquiry: Enquiry) {
+  return [
+    "Hello, I am interested in a project with Wano Projects.",
+    "",
+    `Name: ${enquiry.name}`,
+    `Working Mobile: ${enquiry.phone}`,
+    `Email: ${enquiry.email}`,
+    `Service: ${enquiry.service}`,
+    `Message: ${enquiry.message}`,
+  ].join("\n");
+}
+
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -17,12 +50,7 @@ export default function ContactForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const phone = String(data.get("mobile") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const service = String(data.get("service") || "").trim();
-    const message = String(data.get("message") || "").trim();
+    const { name, phone, email, service, message } = readEnquiry(form);
 
     setStatus("sending");
     setErrorMessage("");
@@ -51,12 +79,18 @@ export default function ContactForm() {
       form.reset();
     } catch (err) {
       setStatus("error");
-      setErrorMessage(
-        err instanceof Error && err.message
-          ? err.message
-          : `Could not send. Please write to ${site.email}.`,
+      setErrorMessage(`Could not send. Please write to ${site.email}.`,
       );
     }
+  }
+
+  function onWhatsApp(e: MouseEvent<HTMLButtonElement>) {
+    const form = e.currentTarget.form;
+    if (!form || !form.reportValidity()) return;
+
+    const enquiry = readEnquiry(form);
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText(enquiry))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   const sending = status === "sending";
@@ -147,13 +181,24 @@ export default function ContactForm() {
           />
         </label>
 
-        <button
-          type="submit"
-          disabled={sending}
-          className={`rounded-sm bg-accent px-7 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-70 ${outfit.className}`}
-        >
-          {sending ? "Sending…" : "Send Message"}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            disabled={sending}
+            className={`rounded-sm bg-accent px-7 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-70 ${outfit.className}`}
+          >
+            {sending ? "Sending…" : "Send as Email"}
+          </button>
+          <button
+            type="button"
+            onClick={onWhatsApp}
+            disabled={sending}
+            className={`inline-flex items-center gap-2 rounded-sm border border-line bg-background px-7 py-3 text-sm font-semibold text-foreground transition hover:border-accent/50 hover:text-accent disabled:cursor-not-allowed disabled:opacity-70 ${outfit.className}`}
+          >
+            <WhatsAppIcon />
+            Send on WhatsApp
+          </button>
+        </div>
 
         {status === "sent" ? (
           <p className="text-sm text-muted" aria-live="polite">
@@ -171,6 +216,14 @@ export default function ContactForm() {
         ) : null}
       </form>
     </Aos>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+      <path d="M12.04 3C7.31 3 3.48 6.82 3.48 11.54c0 1.5.4 2.96 1.15 4.24L3 21l5.36-1.4a8.6 8.6 0 0 0 3.68.82h.01c4.73 0 8.56-3.82 8.56-8.54C20.6 6.82 16.77 3 12.04 3zm4.99 12.12c-.21.59-1.22 1.08-1.7 1.15-.43.06-.98.09-1.58-.1-.36-.11-.83-.27-1.43-.53-2.52-1.09-4.16-3.63-4.28-3.8-.12-.17-1.02-1.36-1.02-2.59 0-1.23.65-1.84.88-2.09.23-.25.5-.31.67-.31h.48c.15 0 .36-.06.56.43.21.5.71 1.73.77 1.86.06.12.1.27.02.44-.08.17-.12.27-.23.42-.12.14-.25.32-.35.43-.12.12-.24.24-.1.47.13.23.6.99 1.29 1.6.89.79 1.64 1.04 1.87 1.16.23.12.37.1.5-.06.14-.17.58-.67.73-.9.15-.23.31-.19.52-.11.21.08 1.34.63 1.57.75.23.12.38.17.44.27.06.1.06.58-.15 1.17z" />
+    </svg>
   );
 }
 

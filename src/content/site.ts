@@ -11,11 +11,12 @@ export const site = {
   url: "https://wanoprojects.com",
   locale: "en_IN",
   contactCta: "Contact Wano Projects",
-  email: "info@wano.org.in",
+  email: "info@wanoprojects.com",
+  whatsapp: "918940443303",
   enquiryApi: "https://wano-services.vercel.app/api/v1/send-email",
   phones: [
-    { label: "+91 88703 32250", href: "tel:+918870332250" },
-    { label: "+91 8668134664", href: "tel:+918668134664" },
+    { label: "+91 8940443303", href: "tel:+91 8940443303" },
+    { label: "+91 8778562406", href: "tel:+918778562406" },
   ],
   social: [
     { label: "Facebook", href: "https://www.facebook.com/wanoprojects" },
@@ -177,7 +178,7 @@ export const home = {
 export const team = [
   {
     name: "Adhikaraneshan A",
-    role: "Chief Structural Engineer",
+    role: "Founder CEO",
     image: "/images/team/adhikaraneshan.png",
     bio: "Smart India Hackathon Winner and EDII-trained leader, Adhikaraneshan brings a strong foundation in research-driven structural engineering. With extensive experience in R&D, he specializes in optimizing and innovating foundation systems, as well as designing RCC, steel, composite, and PT structures. As head of structural R&D, he provides cost-efficient, practical solutions for complex and custom structural systems.",
   },
@@ -190,19 +191,19 @@ export const team = [
  
   {
     name: "ER. Mutharasan M",
-    role: "Lead MEP Engineer",
+    role: "CQO",
     image: "/images/team/mutharasan.png",
     bio: "An internationally experienced MEP engineer with a strong background in high-rise building projects, having worked abroad on large-scale developments. He excels in managing integrated MEP systems, overseeing site execution, and coordinating with structural and architectural teams to ensure technical reliability, safety compliance, and operational efficiency across all service systems in complex buildings.",
   },
   {
     name: "Praveenkumar KR",
-    role: "Lead Engineer Civil & Structural",
+    role: "COO",
     image: "/images/team/praveenkumar.png",
     bio: "A skilled civil engineer and expert in detailed execution and project management. He ensures seamless implementation of construction plans, overseeing site activities, managing estimations, and ensuring adherence to the highest standards of quality, safety, and project timelines.",
   },
   {
     name: "Sureshseeman R",
-    role: "Lead Engineer Civil & Structural",
+    role: "CFO", 
     image: "/images/team/sureshseeman.png",
     bio: "With significant experience in high-rise projects, Sureshseeman coordinates civil works and ensures alignment with structural designs. He plays a crucial role in managing on-site activities, reviewing drawings, and enforcing safety and quality standards to ensure efficient project execution and successful delivery.",
   },

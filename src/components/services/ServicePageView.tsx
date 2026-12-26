@@ -142,7 +142,8 @@ export default function ServicePageView({ service }: { service: ServicePage }) {
               <h2 className={`text-2xl font-semibold ${outfit.className}`}>Sample Drawings</h2>
               <p className="mt-3 max-w-2xl text-muted">{service.downloadNote}</p>
               <a
-                href="/samples/structural-sample.pdf"
+                href="/downloads/WANO-STR-RCC-SAMPLE.pdf"
+                download="WANO-STR-RCC-SAMPLE.pdf"
                 className={`mt-6 inline-block rounded-sm bg-accent px-6 py-3 text-sm font-semibold text-on-accent ${outfit.className}`}
               >
                 Sample Drawing PDF Download

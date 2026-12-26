@@ -250,7 +250,7 @@ export function TeamSection() {
                 hover="glow-frame"
               />
               <div className="flex flex-1 flex-col px-6 py-5">
-                <p className="text-xs tracking-[0.22em] text-steel uppercase">
+                <p className="text-xl font-semibold text-accent tracking-[0.22em] uppercase">
                   {member.role}
                 </p>
                 <h3

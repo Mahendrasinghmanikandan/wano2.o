@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FloatingActions from "@/components/layout/FloatingActions";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
@@ -103,6 +104,7 @@ export default function RootLayout({
           <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />
+          <FloatingActions />
         </ThemeProvider> 
       </body>
     </html>
