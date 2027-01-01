@@ -178,7 +178,7 @@ export const home = {
 export const team = [
   {
     name: "Adhikaraneshan A",
-    role: "Founder CEO",
+    role: "CEO",
     image: "/images/team/adhikaraneshan.png",
     bio: "Smart India Hackathon Winner and EDII-trained leader, Adhikaraneshan brings a strong foundation in research-driven structural engineering. With extensive experience in R&D, he specializes in optimizing and innovating foundation systems, as well as designing RCC, steel, composite, and PT structures. As head of structural R&D, he provides cost-efficient, practical solutions for complex and custom structural systems.",
   },
@@ -204,7 +204,7 @@ export const team = [
   {
     name: "Sureshseeman R",
     role: "CFO", 
-    image: "/images/team/sureshseeman.png",
+    image: "/images/team/sureshseeman.jpeg",
     bio: "With significant experience in high-rise projects, Sureshseeman coordinates civil works and ensures alignment with structural designs. He plays a crucial role in managing on-site activities, reviewing drawings, and enforcing safety and quality standards to ensure efficient project execution and successful delivery.",
   },
 ];
